@@ -15,3 +15,25 @@ Currently, there is no API documentation to display the data structure for the e
 **Setup confirmation:** [X] App runs locally at localhost:5173
 
 **Cohort ledger:** [X] Issue added to cohort ledger
+
+
+## Week 8 — Reproduction & solution planning
+
+**Reproduction commit link:** https://github.com/ThomasH07/pathreview/commit/c2f931fe2d3fe2456189526fa02df7fa331e21fc
+
+**Reproduction summary:**
+I generated the live OpenAPI spec with `app.openapi()` and added a reproduction
+test (`tests/integration/test_openapi_profiles.py`). It confirms that `POST
+/profiles` references an auto-generated `Body_create_profile_endpoint_profiles_post`
+schema instead of `ProfileCreate` — `ProfileCreate` is entirely absent from
+`components/schemas`, and its `max_length` constraints are dropped — because the
+route uses raw `Form(...)`/`File(...)` params rather than binding the schema.
+
+**PLAN.md link:** https://github.com/ThomasH07/pathreview/blob/fix/89-api-reference-doc-missing/PLAN.md
+
+**Walkthrough video (recommended):** _(not recorded)_
+
+**Blockers or open questions:**
+Need to confirm in Week 9 that `Annotated[ProfileCreate, Form()]` emits a `$ref`
+to `ProfileCreate` (vs. inlining its properties) while still accepting the
+`resume_file` upload in the same `multipart/form-data` request.
